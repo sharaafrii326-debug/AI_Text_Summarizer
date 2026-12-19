@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Summarize long text and documents with AI.">
+  <title>ClearBrief | AI Text Summarizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/">ClearBrief<span>.</span></a>
+      <span class="tagline">Make long reads shorter.</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">AI-POWERED READING ASSISTANT</p>
+      <h1>Understand more.<br><span>Read less.</span></h1>
+      <p class="intro">Turn lengthy articles, notes, and documents into clear summaries in seconds.</p>
+    </section>
+
+    <section class="workspace" aria-label="Text summarizer">
+      <div class="section-heading">
+        <div>
+          <h2>Your text</h2>
+          <p>Paste content below or upload a TXT/PDF file.</p>
+        </div>
+        <button id="clearBtn" class="text-button" type="button">Clear all</button>
+      </div>
+
+      <textarea id="inputText" placeholder="Paste your article, research notes, or any long text here..." maxlength="100000"></textarea>
+      <div class="input-meta">
+        <span id="inputCount">0 words</span>
+        <label class="upload-label" for="fileInput">＋ Upload document</label>
+        <input id="fileInput" type="file" accept=".txt,.pdf">
+      </div>
+      <p id="fileName" class="file-name" aria-live="polite"></p>
+
+      <div class="controls">
+        <div class="format-control">
+          <label for="summaryFormat">Summary length</label>
+          <select id="summaryFormat">
+            <option value="short">Short</option>
+            <option value="medium" selected>Medium</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </div>
+        <button id="summarizeBtn" class="primary-button" type="button">
+          <span id="buttonText">Generate summary</span>
+          <span aria-hidden="true"> →</span>
+        </button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+
+      <section id="resultPanel" class="result-panel hidden">
+        <div class="section-heading result-heading">
+          <div>
+            <h2>Your summary</h2>
+            <p id="resultMeta">AI-generated summary</p>
+          </div>
+          <button id="copyBtn" class="copy-button" type="button">Copy summary</button>
+        </div>
+        <div id="summaryOutput" class="summary-output"></div>
+        <div class="result-footer">
+          <span id="summaryCount">0 words</span>
+          <span>Review important details against the original text.</span>
+        </div>
+      </section>
+    </section>
+    <footer>ClearBrief · AI Text Summarizer</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
